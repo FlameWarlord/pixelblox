@@ -1,0 +1,5 @@
+{
+  "name": "pixelblox",
+  "private": true,
+  "dependencies": { "@vercel/blob": "latest" }
+}
