@@ -1,5 +1,8 @@
 {
   "name": "pixelblox",
   "private": true,
-  "dependencies": { "@vercel/blob": "latest" }
+  "dependencies": {
+    "@vercel/blob": "latest",
+    "ably": "^2"
+  }
 }
