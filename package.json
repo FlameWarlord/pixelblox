@@ -2,7 +2,7 @@
   "name": "pixelblox",
   "private": true,
   "dependencies": {
-    "@vercel/blob": "latest",
+    "@vercel/blob": "2.9.0",
     "ably": "^2"
   }
 }
