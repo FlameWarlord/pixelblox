@@ -2,7 +2,8 @@
   "name": "pixelblox",
   "private": true,
   "dependencies": {
-    "@vercel/blob": "2.9.0",
+    "@upstash/redis": "^1",
+    "ably": "^2",
     "@ably/pubsub-server": "^3"
   }
 }
