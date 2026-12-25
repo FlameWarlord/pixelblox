@@ -4765,4 +4765,32 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 }catch(e){}
 })();
 </script>
-<div id="updModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px"><div class="glass" style="width:min(460px,94vw);max-height:80vh;display:flex;flex-direction:column;border-radius:16px;padding:18px;background:#1a1d27"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><b style="font-size:18px;flex:1">🔔 Cập nhật Spaceblox</b><button class="btn sm" id="updClose">Đóng</button></div><div style="overflow:auto;flex:1;font-size:13.5px;line-height:1.6"><div id="updDyn"></div></div></div></div></body></html>
+<div id="updModal" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:flex;align-items:center;justify-content:center;padding:14px"><div class="glass" style="width:min(460px,94vw);max-height:80vh;display:flex;flex-direction:column;border-radius:16px;padding:18px;background:#1a1d27"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><b style="font-size:18px;flex:1">🔔 Cập nhật Spaceblox</b><button class="btn sm" id="updClose">Đóng</button></div><div style="overflow:auto;flex:1;font-size:13.5px;line-height:1.6"><div id="updDyn"></div></div></div></div><script id="pbxNewYear">(function(){
+var START=Date.parse("2027-01-01T00:00:00+07:00"),END=Date.parse("2027-01-08T00:00:00+07:00");
+var preview=/[?&]newyear=preview/.test(location.search),off=0,on=false;
+function now(){return Date.now()+off}
+function check(){if(on)return;var t=now();if(preview||(t>=START&&t<END)){on=true;start()}else if(t<START){setTimeout(check,Math.min(START-t,30000))}}
+function start(){
+var b=document.createElement("div");b.id="nyBanner";b.style.cssText="position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:100002;pointer-events:none;text-align:center;font-family:Nunito,system-ui,sans-serif;width:92vw;transition:opacity 1s";
+b.innerHTML='<div style="font-size:clamp(30px,7vw,68px);font-weight:900;color:#ffd84a;text-shadow:0 0 18px #ff7a00,0 3px 6px #000">🎆 Happy New Year 2027! 🎆</div><div style="font-size:clamp(14px,2.6vw,22px);font-weight:800;color:#fff;text-shadow:0 2px 6px #000;margin-top:6px">Spaceblox New Year Update · Wishing you a fun and lucky year!</div>';
+document.body.appendChild(b);setTimeout(function(){b.style.opacity="0";setTimeout(function(){b.remove()},1100)},12000);
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var c=document.createElement("canvas");c.id="nyFx";c.style.cssText="position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:100001;pointer-events:none;background:rgba(5,8,30,.55);transition:background 2s";document.body.appendChild(c);setTimeout(function(){c.style.background="transparent"},15000);
+var g=c.getContext("2d"),P=[],R=[],t0=Date.now(),next=0,W,H,run=false;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListener("resize",size);
+var COL=["#ff4d6d","#ffd84a","#4ad0ff","#7dff6a","#c98bff","#ff9a3d","#ffffff"];
+function rocket(){R.push({x:W*(.1+Math.random()*.8),y:H,vy:-(Math.sqrt(2*.12*H*(.5+Math.random()*.35))),c:COL[Math.random()*COL.length|0]})}
+function boom(x,y,col){for(var i=0;i<70;i++){var a=i/70*6.283,v=1.5+Math.random()*4;P.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:i%9?col:"#fff"})}}
+function frame(){var age=Date.now()-t0;
+if(age<60000&&Date.now()>next){rocket();if(Math.random()<.35)rocket();next=Date.now()+450+Math.random()*500}
+g.globalCompositeOperation="destination-out";g.fillStyle="rgba(0,0,0,.22)";g.fillRect(0,0,W,H);g.globalCompositeOperation="lighter";
+for(var i=R.length-1;i>=0;i--){var r=R[i];r.y+=r.vy;r.vy+=.12;g.fillStyle=r.c;g.fillRect(r.x-2,r.y-2,4,6);if(r.vy>=-1){boom(r.x,r.y,r.c);R.splice(i,1)}}
+for(var j=P.length-1;j>=0;j--){var p=P[j];p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.05;p.l-=.014;if(p.l<=0){P.splice(j,1);continue}g.globalAlpha=p.l;g.fillStyle=p.c;g.fillRect(p.x-1.5,p.y-1.5,3,3)}
+g.globalAlpha=1;
+if(age<60000||R.length||P.length)requestAnimationFrame(frame);else{g.clearRect(0,0,W,H);run=false}}
+function go(){if(run)return;run=true;requestAnimationFrame(frame)}go();
+setInterval(function(){if(document.hidden||Date.now()-t0<60000||now()>=END&&!preview)return;rocket();rocket();rocket();go()},25000);
+}
+fetch("/api/ping",{cache:"no-store"}).then(function(r){var d=Date.parse(r.headers.get("date"));if(d)off=d-Date.now()}).catch(function(){}).then(check);
+})();</script>
+</body></html>
