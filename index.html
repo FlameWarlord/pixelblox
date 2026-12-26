@@ -4775,7 +4775,7 @@ var c=document.createElement("canvas");c.id="spaceFx";bg.appendChild(c);var g=c.
 var btn=document.createElement("button");btn.id="blurBtn";btn.type="button";document.body.appendChild(btn);
 var soft=false;try{soft=localStorage.getItem("pbx_bgblur")==="1"}catch(e){}
 function vi(){try{return localStorage.getItem("pbx_lang")==="vi"}catch(e){return false}}
-function label(){btn.textContent="🌫️ "+(vi()?"Làm mờ nền: "+(soft?"Bật":"Tắt"):"Blur background: "+(soft?"On":"Off"));c.className=soft?"soft":""}
+function label(){btn.textContent="🌫️ "+(vi()?"Làm mờ nền: "+(soft?"Bật":"Tắt"):"Blur background: "+(soft?"On":"Off"));c.className=soft?"soft":"";btn.dataset.on=soft?"1":"0";btn.setAttribute("aria-label",btn.textContent)}
 btn.onclick=function(){soft=!soft;try{localStorage.setItem("pbx_bgblur",soft?"1":"0")}catch(e){}label()};label();
 var W=0,H=0,stars=[],mets=[],next=0,last=0,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function size(){var d=Math.min(1.5,devicePixelRatio||1);W=innerWidth+40;H=innerHeight+40;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);stars=[];var n=Math.min(260,W*H/5000);for(var i=0;i<n;i++)stars.push([Math.random()*W,Math.random()*H,Math.random()*1.4+.3,Math.random()*6.3])}
@@ -4833,4 +4833,32 @@ setInterval(function(){if(document.hidden||Date.now()-t0<60000||now()>=END&&!pre
 }
 fetch("/api/ping",{cache:"no-store"}).then(function(r){var d=Date.parse(r.headers.get("date"));if(d)off=d-Date.now()}).catch(function(){}).then(check);
 })();</script>
+<style id="pbxMobile">
+@media (max-width:700px){
+#app{grid-template-columns:minmax(0,1fr)!important;padding:8px;gap:8px}
+#app>*,#page>*,#page .hero>*,#page .avedit>*,#page .detail>*{min-width:0}
+#page{overflow-x:hidden}
+#page .avedit,#page .detail{grid-template-columns:minmax(0,1fr)!important}
+#app .top{gap:5px;padding:0 8px}
+#app .top .brand{gap:0;flex:none}#app .top .brand span{display:none}
+#app .top .sp{flex:1;min-width:0}
+#app .top .chip{padding-left:8px;padding-right:8px;flex:none}
+#meName{font-size:0}#meName .bdg{font-size:11px;margin-left:0}
+#app .top #themeBtn{display:none}
+#app .top .btn.icon{width:34px;height:34px;padding:0;flex:none}
+#app .top #adminBtn,#app .top #devBadge{font-size:0;padding:0;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:12px}
+#app .top #adminBtn[hidden],#app .top #devBadge[hidden]{display:none}
+#app .top #adminBtn::before{content:"\1F6E1\FE0F";font-size:16px}#app .top #devBadge::before{content:"\1F6E0\FE0F";font-size:16px}
+#app .side{padding:6px 4px;gap:2px}
+#app .side .nav{flex:1 1 0;min-width:0;padding:6px 0;font-size:10px;text-align:center}
+#blurBtn{left:10px!important;bottom:86px!important;width:40px;height:40px;padding:0!important;font-size:0!important}
+#blurBtn::before{content:"\1F32B\FE0F";font-size:18px}
+#blurBtn[data-on="1"]{border-color:#4ea1ff!important;box-shadow:0 0 0 2px #4ea1ff}
+#pbxLangBtn{bottom:86px!important;right:10px!important}
+#dock{left:60px!important;right:60px!important;width:auto!important;bottom:84px!important}
+#pbx-credit{font-size:8px!important;bottom:0!important}
+}
+@media (max-width:360px){#app .top{gap:2px;padding:0 4px}#app .top .chip{padding-left:5px;padding-right:5px}#app .top .btn.icon,#app .top #adminBtn,#app .top #devBadge{width:30px;height:30px}}
+html:has(#stage:not([hidden])) #pbxLangBtn{display:none}
+</style>
 </body></html>
