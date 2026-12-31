@@ -4950,7 +4950,7 @@ function show(e){var el=e.target&&e.target.closest&&e.target.closest(".bdg");if(
 document.addEventListener("mouseover",show,true);document.addEventListener("click",show,true);addEventListener("scroll",hide,true);
 var rules=document.createElement("style");document.head.appendChild(rules);window.__B={};
 window.__bdg=function(name,id){var k=String(id?id:name||"").toLowerCase().replace(/[^\w-]/g,"");var a=' data-'+(id?"bi":"bn")+'="'+k+'"';return '<i class="bdg"'+a+'></i>'};
-window.__loadBadges=function(){return fetch("/api/badges",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(!d||!d.badges)return;var m={},css="";d.badges.forEach(function(x){var n=String(x.name).toLowerCase().replace(/[^\w-]/g,""),i=String(x.id).toLowerCase().replace(/[^\w-]/g,""),c=x.color==="red"?"#e11d2e":"#1d8bf1";m[n]=c;if(window.__BN)window.__BN[String(x.name).toLowerCase()]=x.id;css+='.bdg[data-bn="'+n+'"],.bdg[data-bi="'+i+'"]{display:inline-flex;background:'+c+'}';m[i]=c});window.__B=m;rules.textContent=css}).catch(function(){})};
+window.__loadBadges=function(){return fetch("/api/badges",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(!d||!d.badges)return;var m={},css="";d.badges.forEach(function(x){if(String(x.name).toLowerCase()==="flamecavalry")window.__OID=x.id;var n=String(x.name).toLowerCase().replace(/[^\w-]/g,""),i=String(x.id).toLowerCase().replace(/[^\w-]/g,""),c=x.color==="red"?"#e11d2e":"#1d8bf1";m[n]=c;if(window.__BN)window.__BN[String(x.name).toLowerCase()]=x.id;css+='.bdg[data-bn="'+n+'"],.bdg[data-bi="'+i+'"]{display:inline-flex;background:'+c+'}';m[i]=c});window.__B=m;rules.textContent=css}).catch(function(){})};
 window.__loadBadges();setInterval(function(){if(!document.hidden)window.__loadBadges()},20000);
 })();</script>
 <script id="pbxAutoUpdate">(function(){var first=null,pending=false,NY=Date.parse("2027-01-01T00:00:00+07:00");
@@ -5079,7 +5079,7 @@ if(m.type==="chat"){if(!window.__chatOk(m.id))return null;m.name=window.__safeNa
 if(m.type==="hit"){var e=who(m.id),d=Number(m.dmg),sum=e.hit.reduce(function(a,x){return a+x[1]},0);if(!(d>0&&d<=66)||e.hit.length>=12||sum+d>200){tell(e,"🛡️ SpaceGuard: đã chặn sát thương bất thường");return null}e.hit.push([Date.now(),d]);return{type:"hit",id:m.id,by:m.id,target:m.target,dmg:d}}
 if(m.type==="killed"){var k=who(m.id);if(Date.now()-k.kill<800)return null;k.kill=Date.now();return{type:"killed",id:m.id,by:str(m.by,40)}}
 return null};
-window.__cleanPlayer=function(id,data){var p=Object.assign({},data||{});p.id=id;p.name=window.__safeName(p.name,id);["x","y","z","ry"].forEach(function(k){var v=Number(p[k]);p[k]=isFinite(v)?Math.max(-500,Math.min(500,v)):0});return p};
+window.__cleanPlayer=function(id,data){var p=Object.assign({},data||{});p.id=id;if(p.avatar&&String(p.avatar.suit).indexOf("mc_")===0&&id!==window.__OID)p.avatar=Object.assign({},p.avatar,{suit:"none"});p.name=window.__safeName(p.name,id);["x","y","z","ry"].forEach(function(k){var v=Number(p[k]);p[k]=isFinite(v)?Math.max(-500,Math.min(500,v)):0});return p};
 })();</script>
 <style id="pbxDev">
 .av .avn{display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap}
